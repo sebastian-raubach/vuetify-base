@@ -54,13 +54,13 @@
     </v-app-bar>
 
     <v-navigation-drawer
-        v-model="drawer"
-        :location="mdAndUp ? 'start' : 'top'"
-        absolute
-        :rail="mdAndUp"
-        :permanent="mdAndUp"
-        :expand-on-hover="mdAndUp"
-      >
+      v-model="drawer"
+      :location="mdAndUp ? 'start' : 'top'"
+      absolute
+      :rail="mdAndUp"
+      :permanent="mdAndUp"
+      :expand-on-hover="mdAndUp"
+    >
       <v-list density="compact" slim nav>
         <v-list-item :prepend-icon="mdiHome" :title="$t('menuHome')" to="/" />
       </v-list>
@@ -91,6 +91,12 @@
 
   const { t } = useI18n()
 
+  // Set base URL based on environment
+  let baseUrl = './api/'
+  if (import.meta.env.VITE_BASE_URL) {
+    baseUrl = import.meta.env.VITE_BASE_URL
+  }
+
   const drawer = ref(true)
 
   function changeLocale (locale: string) {
@@ -108,5 +114,10 @@
   // Listen for changes to store locale and update Vuetify current
   watchEffect(() => {
     loadLanguageAsync(store.storeLocale)
+  })
+
+  onBeforeMount(() => {
+    loadLanguageAsync(store.storeLocale)
+    store.setServerUrl(baseUrl)
   })
 </script>

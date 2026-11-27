@@ -21,8 +21,12 @@ export const useCoreStore = defineStore('coreStore', {
     storeTheme: (state): string => state.theme,
     storeIsDarkMode: (state): boolean => (state.theme === 'system' ? state.systemTheme : state.theme) === 'dark',
     storeSystemTheme: (state): string => state.systemTheme || 'dark',
+    storeServerUrl: (state): string | null => state.serverUrl,
   },
   actions: {
+    setServerUrl (newServerUrl: string) {
+      this.serverUrl = newServerUrl
+    },
     setLocale (newLocale: string) {
       this.locale = newLocale
     },

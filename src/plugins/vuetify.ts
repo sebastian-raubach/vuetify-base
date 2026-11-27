@@ -93,6 +93,7 @@ function initVuetify () {
     },
     icons: {
       defaultSet: 'mdi',
+      aliases: defaultAliases,
       sets: {
         mdi,
       },
